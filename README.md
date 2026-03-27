@@ -8,7 +8,7 @@ Schema-guided fuzz testing for Nostr events. Generates valid, edge-case, and int
 
 ### 1. Test vector corpus (static fixtures)
 
-A schema-guided generator produces a downloadable corpus of JSON files: valid events, edge cases, and broken variants. Any relay or client can test against these in any language — it's just data.
+A schema-guided generator produces a downloadable corpus of JSON files: valid events, edge cases, and broken variants. Any relay or client can test against these.
 
 Mutation strategies per kind schema:
 - Field deletion (remove each required field)
@@ -36,9 +36,9 @@ Produces a structured JSON report: which events were accepted/rejected, whether 
 
 **Tracking: [#2](https://github.com/nostrability/fuzz/issues/2)**
 
-## Why schema-guided?
+## Why is nostrability/schemata suitable for fuzz testing? 
 
-Schemata provides 177 kind schemas with full structural definitions. A schema-guided fuzzer generates events that are *almost* valid but break one constraint at a time — far more effective than random byte mutation. Each invalid event isolates exactly one failure, making it easy to diagnose what a relay or client handles incorrectly.
+[Schemata](https://github.com/nostrability/schemata) provides 177 kind schemas with full structural definitions. A schema-guided fuzzer generates events that are *almost* valid but break one constraint at a time. This is more effective than random byte mutation. Each invalid event isolates exactly one failure, making it easy to diagnose what a relay or client handles incorrectly.
 
 ## Status
 
